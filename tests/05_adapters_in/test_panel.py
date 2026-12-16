@@ -12,7 +12,7 @@ from adapters.out.repositorio_notas_filesystem import RepositorioNotasFilesystem
 from domain.entities import FuenteNota, Nota
 
 APP = str(Path(__file__).resolve().parents[2] / "streamlit_app" / "app.py")
-APARTADOS = ["chat", "documento", "web", "buscar", "etiquetas", "readme", "configuracion"]
+APARTADOS = ["buscar", "chat", "documento", "web", "etiquetas", "readme", "configuracion"]
 
 
 @pytest.fixture(autouse=True)
@@ -35,7 +35,7 @@ def test_catalogos_con_las_mismas_claves():
 @pytest.mark.parametrize("apartado", APARTADOS)
 def test_cada_apartado_pinta_sin_excepcion(apartado):
     at = _app().run()
-    if apartado != "chat":
+    if apartado != APARTADOS[0]:
         at.switch_page(f"app_pages/{apartado}.py").run()
     assert not at.exception
 
@@ -109,7 +109,7 @@ def test_configuracion_cambia_y_guarda_el_idioma_y_la_ayuda():
 
 
 def test_chat_archiva_la_respuesta(tmp_path):
-    at = _app().run()
+    at = _pagina("chat")
     at.text_input[0].set_value("¿Cómo va?")
     at.button[0].click().run()
     assert not at.exception
@@ -125,7 +125,7 @@ def test_resumir_sin_rellenar_avisa(apartado):
 
 def test_el_proveedor_elegido_se_mantiene_al_cambiar_de_apartado(monkeypatch):
     monkeypatch.setenv("PROVEEDOR_LLM", "anthropic")
-    at = _app().run()
+    at = _pagina("chat")
     at.selectbox[0].set_value("Anthropic").run()
     at.switch_page("app_pages/web.py").run()
     assert at.selectbox[0].value == "Anthropic"

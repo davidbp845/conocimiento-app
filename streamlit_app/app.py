@@ -39,10 +39,10 @@ st.html('<style>.stMarkdown [data-testid="stCaptionContainer"] { opacity: 1; }</
 idioma.fijar()
 
 APARTADOS = [
+    ("buscar", ":material/search:"),
     ("chat", ":material/chat:"),
     ("documento", ":material/description:"),
     ("web", ":material/language:"),
-    ("buscar", ":material/search:"),
     ("etiquetas", ":material/sell:"),
     ("readme", ":material/menu_book:"),
     ("configuracion", ":material/settings:"),
@@ -53,7 +53,7 @@ paginas = [
         title=t(f"menu.{clave}"),
         icon=icono,
         url_path=clave,
-        default=clave == "chat",
+        default=clave == APARTADOS[0][0],
     )
     for clave, icono in APARTADOS
 ]
