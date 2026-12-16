@@ -1,0 +1,69 @@
+[app]
+frase = "Archiva y busca tus notas de conocimiento."
+falta_readme = "No se encuentra README.md en la raíz del proyecto."
+
+[menu]
+chat = "Chat"
+documento = "Documento"
+web = "Web"
+buscar = "Buscar"
+etiquetas = "Etiquetas"
+readme = "Readme"
+configuracion = "Configuración"
+
+[comun]
+mock_chat = "PROVEEDOR_LLM=mock — respuestas de prueba, sin llamar a ningún LLM real."
+mock_resumen = "PROVEEDOR_LLM=mock — resumen de prueba, sin llamar a ningún LLM real."
+proveedor = "Proveedor"
+proveedor_ayuda = "Modelo que genera la respuesta o el resumen."
+guardada = "Guardada como `{id}`"
+
+[chat]
+ayuda = "Pregunta lo que quieras: la respuesta se archiva como una nota nueva."
+pregunta = "Pregunta algo..."
+enviar = "Enviar"
+generando = "Generando respuesta..."
+error = "No he podido generar la respuesta: {error}"
+guardada_en = "*(guardada como `{id}`)*"
+
+[documento]
+ayuda = "Sube un PDF, un .txt o un .md y se archiva su resumen, o la respuesta a tu pregunta sobre él."
+subir = "Sube un documento para resumir"
+pregunta = "Pregunta algo sobre el documento... (opcional, vacío = resumen)"
+resumir = "Resumir y archivar"
+trabajando = "Extrayendo texto y generando el resumen..."
+error = "No he podido generar el resumen: {error}"
+
+[web]
+ayuda = "Pega la dirección de una página y se archiva su resumen, o la respuesta a tu pregunta sobre ella."
+url = "URL de la página"
+pregunta = "Pregunta algo sobre la página... (opcional, vacío = resumen)"
+resumir = "Resumir y archivar"
+trabajando = "Descargando la página y generando el resumen..."
+error = "No he podido generar el resumen: {error}"
+
+[buscar]
+ayuda = "Busca en las notas archivadas por texto y por etiqueta."
+texto = "Buscar"
+texto_placeholder = "Buscar por título o contenido"
+tag = "Tag"
+tag_placeholder = "Tag"
+conteo = "{n} nota(s)"
+eliminar = "Eliminar nota"
+confirmar = "¿Eliminar «{titulo}»? No se puede deshacer."
+si = "Sí, eliminar"
+cancelar = "Cancelar"
+no_existe = "La nota ya no existe (¿borrada desde otro sitio?)."
+eliminada = "Nota eliminada"
+
+[etiquetas]
+ayuda = "Las etiquetas más usadas se ven más grandes."
+vacio = "Todavía no hay etiquetas — aparecerán aquí en cuanto se archive alguna nota con tags."
+filtrar = "Filtrar por etiqueta"
+conteo = "{n} nota(s) con «{etiqueta}»"
+
+[configuracion]
+idioma = "Idioma"
+ayuda_interruptor = "Mostrar la ayuda en pantalla"
+ayuda_texto = "Con la ayuda apagada se ocultan las explicaciones bajo los títulos y los textos de ayuda de los campos."
+guardado = "Preferencias guardadas"

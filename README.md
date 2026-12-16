@@ -85,22 +85,29 @@ config/           → configuración declarativa (YAML) + loader: reglas
                      paths.py, que resuelve dónde viven .env/vault_in/
                      vault_out (ver "Dos formas de usarlo" arriba) sin
                      depender del directorio de trabajo del proceso.
-streamlit_app/    → panel con dos pestañas: Chat (pregunta -> LLM ->
+streamlit_app/    → panel con menú lateral y siete apartados, uno por
+                     fichero de `app_pages/`: Chat (pregunta -> LLM ->
                      nota nueva en vault_out, reusando
                      ResponderYArchivar igual que el bot de Telegram,
                      fuente=streamlit; selector Anthropic/OpenAI por
                      sesión — a diferencia del bot de Telegram y de
                      `reorganizar`, que siguen fijos al proveedor de
-                     PROVEEDOR_LLM) y Buscar (visualiza/busca las
-                     notas ya archivadas y permite eliminarlas una a
+                     PROVEEDOR_LLM), Documento y Web (resumen de un
+                     PDF/texto o de una página), Buscar (visualiza/busca
+                     las notas ya archivadas y permite eliminarlas una a
                      una, con confirmación en dos pasos — para quitar
                      duplicados, p. ej. una misma pregunta archivada
-                     dos veces). Proyecto hermano ligero: no
-                     reimplementa generación ni búsqueda, solo las
-                     reusa. La pestaña Chat necesita ANTHROPIC_API_KEY
-                     y/o OPENAI_API_KEY según el proveedor elegido (o
-                     PROVEEDOR_LLM=mock para probar sin ninguna); la
-                     pestaña Buscar no necesita ninguna.
+                     dos veces), Etiquetas, Readme y Configuración
+                     (idioma — español, català, English — y ayuda en
+                     pantalla, guardados en `.cache/`). Los textos
+                     están en `textos/*.toml`, uno por idioma; las
+                     piezas comunes, en `comun.py` e `idioma.py`.
+                     Proyecto hermano ligero: no reimplementa
+                     generación ni búsqueda, solo las reusa. Chat,
+                     Documento y Web necesitan ANTHROPIC_API_KEY y/o
+                     OPENAI_API_KEY según el proveedor elegido (o
+                     PROVEEDOR_LLM=mock para probar sin ninguna); el
+                     resto no necesita ninguna.
 vault_in/         → bandeja de entrada para .md pegados a mano, o
                      volcados por el bot de Telegram (ver "Bot de
                      Telegram" más abajo): sin frontmatter, o con
@@ -238,7 +245,7 @@ ruff check .
 ## Búsqueda semántica
 
 Con `requirements-semantica.txt` instalado, `cli.py buscar` y la
-pestaña Buscar del panel encuentran las notas por significado, no
+apartado Buscar del panel encuentran las notas por significado, no
 solo por palabras: «deshacer commit» encuentra «Cómo revertir el
 último commit». El adaptador (`adapters/out/buscador_semantico_embeddings.py`)
 usa el modelo multilingüe `paraphrase-multilingual-MiniLM-L12-v2` de

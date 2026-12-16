@@ -1,5 +1,5 @@
 # Probado con: anthropic 0.122, python-telegram-bot 22.8,
-# python-frontmatter 1.3, PyYAML 6.0, pydantic 2.13, streamlit 1.61,
+# python-frontmatter 1.3, PyYAML 6.0, pydantic 2.13, streamlit 1.68,
 # python-dotenv 1.0, openai 1.x, pypdf 6.16, requests 2.34,
 # beautifulsoup4 4.15.
 # Sin cotas superiores a propósito (mismo criterio que orquestador):
@@ -7,12 +7,12 @@
 # falta reproducibilidad estricta, no de este fichero.
 
 anthropic            # adapters/out/llm_anthropic.py
-openai               # adapters/out/llm_openai.py (proveedor alternativo en la pestaña Chat)
+openai               # adapters/out/llm_openai.py (proveedor alternativo en el panel)
 python-telegram-bot  # adapters/in_/telegram_bot.py
 python-frontmatter   # leer/escribir el frontmatter YAML de las notas
 pyyaml               # config/loader.py
 pydantic             # config/schema.py
-streamlit            # streamlit_app/app.py
+streamlit>=1.64      # streamlit_app/ (text_input con live=True y bind= piden la 1.64)
 python-dotenv        # carga .env en main.py, cli.py y streamlit_app/app.py
 pypdf                # adapters/out/extractor_texto_pypdf.py
 requests             # adapters/out/extractor_texto_web.py

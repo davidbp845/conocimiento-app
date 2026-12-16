@@ -1,0 +1,69 @@
+[app]
+frase = "Archive and search your knowledge notes."
+falta_readme = "README.md not found in the project root."
+
+[menu]
+chat = "Chat"
+documento = "Document"
+web = "Web"
+buscar = "Search"
+etiquetas = "Tags"
+readme = "Readme"
+configuracion = "Settings"
+
+[comun]
+mock_chat = "PROVEEDOR_LLM=mock — test answers, no real LLM is called."
+mock_resumen = "PROVEEDOR_LLM=mock — test summary, no real LLM is called."
+proveedor = "Provider"
+proveedor_ayuda = "Model that writes the answer or the summary."
+guardada = "Saved as `{id}`"
+
+[chat]
+ayuda = "Ask anything: the answer is archived as a new note."
+pregunta = "Ask something..."
+enviar = "Send"
+generando = "Generating the answer..."
+error = "Could not generate the answer: {error}"
+guardada_en = "*(saved as `{id}`)*"
+
+[documento]
+ayuda = "Upload a PDF, a .txt or a .md and its summary is archived, or the answer to your question about it."
+subir = "Upload a document to summarize"
+pregunta = "Ask something about the document... (optional, empty = summary)"
+resumir = "Summarize and archive"
+trabajando = "Extracting the text and generating the summary..."
+error = "Could not generate the summary: {error}"
+
+[web]
+ayuda = "Paste the address of a page and its summary is archived, or the answer to your question about it."
+url = "Page URL"
+pregunta = "Ask something about the page... (optional, empty = summary)"
+resumir = "Summarize and archive"
+trabajando = "Downloading the page and generating the summary..."
+error = "Could not generate the summary: {error}"
+
+[buscar]
+ayuda = "Search the archived notes by text and by tag."
+texto = "Search"
+texto_placeholder = "Search by title or content"
+tag = "Tag"
+tag_placeholder = "Tag"
+conteo = "{n} note(s)"
+eliminar = "Delete note"
+confirmar = "Delete “{titulo}”? This cannot be undone."
+si = "Yes, delete"
+cancelar = "Cancel"
+no_existe = "The note no longer exists (deleted from somewhere else?)."
+eliminada = "Note deleted"
+
+[etiquetas]
+ayuda = "The most used tags look bigger."
+vacio = "No tags yet — they will show up here as soon as a note with tags is archived."
+filtrar = "Filter by tag"
+conteo = "{n} note(s) with “{etiqueta}”"
+
+[configuracion]
+idioma = "Language"
+ayuda_interruptor = "Show on-screen help"
+ayuda_texto = "With help off, the explanations under the titles and the field help texts are hidden."
+guardado = "Preferences saved"

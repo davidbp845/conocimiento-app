@@ -1,12 +1,17 @@
 [server]
+address = "127.0.0.1"
+headless = true
 port = 8503
 
+[browser]
+gatherUsageStats = false
+
 [client]
-# Quita el botón "Deploy" y el menú de tres puntos de la cabecera.
-# A diferencia de ocultarla con CSS inyectada vía st.markdown (que
-# llega como delta por WebSocket DESPUÉS del primer pintado y por eso
-# provoca un parpadeo: la cabecera aparece con su hueco reservado y
-# luego desaparece, empujando el título hacia arriba), este ajuste se
-# aplica antes del primer render — nunca llega a mostrarse el estado
-# "completo" de la cabecera.
-toolbarMode = "minimal"
+# Deja el menú de tres puntos y quita Deploy, Rerun y Clear cache. Va en
+# config.toml y no en CSS inyectada porque se aplica antes del primer
+# pintado: la CSS llega después y provoca un parpadeo.
+toolbarMode = "viewer"
+
+# Gris azulado de serie anterior a Streamlit 1.67, igual en todas las apps.
+[theme.light.sidebar]
+backgroundColor = "#F0F2F6"

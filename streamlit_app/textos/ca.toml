@@ -1,0 +1,69 @@
+[app]
+frase = "Arxiva i cerca les teves notes de coneixement."
+falta_readme = "No es troba README.md a l'arrel del projecte."
+
+[menu]
+chat = "Xat"
+documento = "Document"
+web = "Web"
+buscar = "Cerca"
+etiquetas = "Etiquetes"
+readme = "Readme"
+configuracion = "Configuració"
+
+[comun]
+mock_chat = "PROVEEDOR_LLM=mock — respostes de prova, sense cridar cap LLM real."
+mock_resumen = "PROVEEDOR_LLM=mock — resum de prova, sense cridar cap LLM real."
+proveedor = "Proveïdor"
+proveedor_ayuda = "Model que genera la resposta o el resum."
+guardada = "Desada com a `{id}`"
+
+[chat]
+ayuda = "Pregunta el que vulguis: la resposta s'arxiva com una nota nova."
+pregunta = "Pregunta alguna cosa..."
+enviar = "Envia"
+generando = "Generant la resposta..."
+error = "No he pogut generar la resposta: {error}"
+guardada_en = "*(desada com a `{id}`)*"
+
+[documento]
+ayuda = "Puja un PDF, un .txt o un .md i s'arxiva el seu resum, o la resposta a la teva pregunta sobre ell."
+subir = "Puja un document per resumir"
+pregunta = "Pregunta alguna cosa sobre el document... (opcional, buit = resum)"
+resumir = "Resumeix i arxiva"
+trabajando = "Extraient el text i generant el resum..."
+error = "No he pogut generar el resum: {error}"
+
+[web]
+ayuda = "Enganxa l'adreça d'una pàgina i s'arxiva el seu resum, o la resposta a la teva pregunta sobre ella."
+url = "URL de la pàgina"
+pregunta = "Pregunta alguna cosa sobre la pàgina... (opcional, buit = resum)"
+resumir = "Resumeix i arxiva"
+trabajando = "Baixant la pàgina i generant el resum..."
+error = "No he pogut generar el resum: {error}"
+
+[buscar]
+ayuda = "Cerca entre les notes arxivades per text i per etiqueta."
+texto = "Cerca"
+texto_placeholder = "Cerca per títol o contingut"
+tag = "Etiqueta"
+tag_placeholder = "Etiqueta"
+conteo = "{n} nota(es)"
+eliminar = "Elimina la nota"
+confirmar = "Eliminar «{titulo}»? No es pot desfer."
+si = "Sí, elimina"
+cancelar = "Cancel·la"
+no_existe = "La nota ja no existeix (esborrada des d'un altre lloc?)."
+eliminada = "Nota eliminada"
+
+[etiquetas]
+ayuda = "Les etiquetes més usades es veuen més grans."
+vacio = "Encara no hi ha etiquetes — apareixeran aquí tan bon punt s'arxivi alguna nota amb etiquetes."
+filtrar = "Filtra per etiqueta"
+conteo = "{n} nota(es) amb «{etiqueta}»"
+
+[configuracion]
+idioma = "Idioma"
+ayuda_interruptor = "Mostra l'ajuda en pantalla"
+ayuda_texto = "Amb l'ajuda apagada s'amaguen les explicacions sota els títols i els textos d'ajuda dels camps."
+guardado = "Preferències desades"
