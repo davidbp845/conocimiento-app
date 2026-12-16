@@ -1,5 +1,5 @@
 """Implementación de GeneradorRespuestas sobre la API de OpenAI —
-alternativa a llm_anthropic.py seleccionable desde la pestaña Chat del
+alternativa a llm_anthropic.py seleccionable desde el apartado Chat del
 panel Streamlit (ver streamlit_app/app.py). Mismo criterio que
 llm_anthropic.py: fuerza tool_choice a una única function con el
 schema exacto de RespuestaGenerada, en vez de parsear texto libre.
