@@ -1,10 +1,10 @@
 from collections import Counter
 
-import comun
 import streamlit as st
-from idioma import ayuda, t
 
+import comun
 from domain.use_cases import BuscarNotas
+from idioma import ayuda, t
 
 ayuda(t("etiquetas.ayuda"))
 
@@ -40,10 +40,11 @@ else:
             )
 
     st.divider()
+    # Sin recuento en la opción: la URL guarda el texto mostrado, y un enlace
+    # dejaría de valer en cuanto cambiara el número de notas.
     etiqueta = st.pills(
         t("etiquetas.filtrar"),
         etiquetas_ordenadas,
-        format_func=lambda x: f"{x} ({conteo[x]})",
         key="etiqueta",
         bind="query-params",
     )

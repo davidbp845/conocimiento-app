@@ -7,7 +7,6 @@ import os
 import re
 
 import streamlit as st
-from idioma import pista, t
 
 from adapters.out.repositorio_notas_filesystem import RepositorioNotasFilesystem
 from config.paths import home
@@ -16,6 +15,7 @@ from domain.use_cases import (
     ResumirYArchivarDocumento,
     ResumirYArchivarPaginaWeb,
 )
+from idioma import pista, t
 
 
 def mock() -> bool:
@@ -77,13 +77,18 @@ def selector_proveedor(clave: str, aviso_mock: str) -> str:
     if mock():
         st.caption(aviso_mock)
         return "mock"
-    return st.selectbox(
+    # Streamlit borra el estado del widget al salir de la página: la
+    # elección va en una clave propia, común a los apartados que la usan.
+    st.session_state.setdefault(clave, st.session_state.get("_proveedor", "OpenAI"))
+    elegido = st.selectbox(
         t("comun.proveedor"),
         ["OpenAI", "Anthropic"],
         key=clave,
         label_visibility="collapsed",
         help=pista(t("comun.proveedor_ayuda")),
-    ).lower()
+    )
+    st.session_state["_proveedor"] = elegido
+    return elegido.lower()
 
 
 _ESPECIALES = re.compile(r"([\\`*_\[\]:#~$<>|])")

@@ -1,9 +1,9 @@
-import comun
 import streamlit as st
-from idioma import ayuda, t
 
+import comun
 from domain.entities import FuenteNota
 from domain.exceptions import ExtraccionTextoFallida
+from idioma import ayuda, t
 
 ayuda(t("documento.ayuda"))
 
@@ -16,7 +16,9 @@ with st.form("form_documento"):
     )
     enviado = st.form_submit_button(t("documento.resumir"))
 
-if enviado and archivo is not None:
+if enviado and archivo is None:
+    st.warning(t("documento.falta"))
+elif enviado:
     with st.spinner(t("documento.trabajando")):
         try:
             nota = comun.resumidor(proveedor).ejecutar(

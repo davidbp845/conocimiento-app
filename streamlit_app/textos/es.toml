@@ -31,6 +31,7 @@ ayuda = "Sube un PDF, un .txt o un .md y se archiva su resumen, o la respuesta a
 subir = "Sube un documento para resumir"
 pregunta = "Pregunta algo sobre el documento... (opcional, vacío = resumen)"
 resumir = "Resumir y archivar"
+falta = "Elige antes un documento."
 trabajando = "Extrayendo texto y generando el resumen..."
 error = "No he podido generar el resumen: {error}"
 
@@ -39,6 +40,7 @@ ayuda = "Pega la dirección de una página y se archiva su resumen, o la respues
 url = "URL de la página"
 pregunta = "Pregunta algo sobre la página... (opcional, vacío = resumen)"
 resumir = "Resumir y archivar"
+falta = "Escribe antes la URL de la página."
 trabajando = "Descargando la página y generando el resumen..."
 error = "No he podido generar el resumen: {error}"
 

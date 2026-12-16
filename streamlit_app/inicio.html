@@ -1,0 +1,69 @@
+<div id="inicio" data-vez="__VEZ__"></div>
+<script>
+(() => {
+  const marca = document.getElementById("inicio");
+  if (!marca) return;
+  const contenedor = marca.closest('[data-testid="stElementContainer"]') || marca.parentElement;
+  contenedor.style.display = "none";
+  history.replaceState(null, "", location.pathname + location.search + "#inicio");
+  const objetivo = () => {
+    let n = contenedor.nextElementSibling;
+    while (n && n.offsetHeight === 0) n = n.nextElementSibling;
+    return n;
+  };
+  // El contenedor con scroll aunque la página aún no desborde: en una página corta es el que hay que alargar.
+  const desplazable = (el) => {
+    for (let n = el.parentElement; n; n = n.parentElement) {
+      const overflow = getComputedStyle(n).overflowY;
+      if (overflow === "auto" || overflow === "scroll") return n;
+    }
+    return document.scrollingElement;
+  };
+  // Una página corta no tiene recorrido para subir su primer elemento hasta el menú: se le añade
+  // abajo el hueco justo. Se parte del relleno de serie para no acumularlo de una visita a otra.
+  const bloque = document.querySelector('[data-testid="stMainBlockContainer"]');
+  if (bloque) bloque.style.paddingBottom = "";
+  const hacerSitio = (caja, diferencia) => {
+    const falta = diferencia - (caja.scrollHeight - caja.clientHeight - caja.scrollTop);
+    if (bloque && falta > 0) {
+      bloque.style.paddingBottom = `${parseFloat(getComputedStyle(bloque).paddingBottom) + falta}px`;
+    }
+  };
+  const alturaMenu = () => {
+    const enlace = document.querySelector('[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"]');
+    const r = enlace && enlace.getBoundingClientRect();
+    const cabecera = document.querySelector('[data-testid="stHeader"]');
+    // Con la barra lateral plegada (móvil) el enlace está fuera de la pantalla: entonces, justo debajo de la cabecera, que es fija y taparía el primer elemento.
+    return r && r.height && r.right > 0 && r.top < innerHeight / 2 ? r.top : (cabecera ? cabecera.getBoundingClientRect().bottom : 0) + 16;
+  };
+  const DURACION = 900;
+  const suave = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+  const sinObjetivo = performance.now() + 3000;  // si la página no llega a pintar nada, se deja
+  let comienzo = null;
+  let origen = 0;
+  let quietos = 0;
+  const paso = (ahora) => {
+    const el = objetivo();
+    if (el) {
+      const caja = desplazable(el);
+      if (comienzo === null) {
+        comienzo = ahora;
+        origen = caja.scrollTop;
+      }
+      const diferencia = el.getBoundingClientRect().top - alturaMenu();
+      const t = Math.min(1, (ahora - comienzo) / DURACION);
+      if (Math.abs(diferencia) > 1) {
+        quietos = 0;
+        hacerSitio(caja, diferencia);
+        // El destino se recalcula en cada frame: si la tabla aún crece, la animación lo sigue.
+        const destino = caja.scrollTop + diferencia;
+        caja.scrollTop = t < 1 ? origen + (destino - origen) * suave(t) : destino;
+      } else if (t >= 1 && ++quietos > 10) {
+        return;
+      }
+    }
+    if (ahora < (comienzo === null ? sinObjetivo : comienzo + DURACION + 1500)) requestAnimationFrame(paso);
+  };
+  requestAnimationFrame(paso);
+})();
+</script>

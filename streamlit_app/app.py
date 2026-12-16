@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import sys
+import time
 from pathlib import Path
 
 # Permite `streamlit run streamlit_app/app.py` desde la raíz del repo
@@ -16,12 +17,12 @@ from pathlib import Path
 # para pytest).
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import idioma
 import streamlit as st
 from dotenv import load_dotenv
-from idioma import t
 
+import idioma
 from config.paths import home
+from idioma import t
 
 # El vigilante de recarga recorre los módulos de transformers (búsqueda
 # semántica) y llena el log de avisos.
@@ -38,13 +39,13 @@ st.html('<style>.stMarkdown [data-testid="stCaptionContainer"] { opacity: 1; }</
 idioma.fijar()
 
 APARTADOS = [
-    ("chat", "chat", ":material/chat:"),
-    ("documento", "description", ":material/description:"),
-    ("web", "language", ":material/language:"),
-    ("buscar", "search", ":material/search:"),
-    ("etiquetas", "sell", ":material/sell:"),
-    ("readme", "menu_book", ":material/menu_book:"),
-    ("configuracion", "settings", ":material/settings:"),
+    ("chat", ":material/chat:"),
+    ("documento", ":material/description:"),
+    ("web", ":material/language:"),
+    ("buscar", ":material/search:"),
+    ("etiquetas", ":material/sell:"),
+    ("readme", ":material/menu_book:"),
+    ("configuracion", ":material/settings:"),
 ]
 paginas = [
     st.Page(
@@ -54,7 +55,7 @@ paginas = [
         url_path=clave,
         default=clave == "chat",
     )
-    for clave, _, icono in APARTADOS
+    for clave, icono in APARTADOS
 ]
 pagina = st.navigation(paginas, position="hidden")
 
@@ -68,18 +69,15 @@ with st.sidebar:
     for p in paginas:
         st.page_link(p)
 
-# Al llegar a un apartado desde el menú, la página sube al principio; las
-# recargas por escribir o marcar filas no mueven nada.
+st.title(pagina.title, anchor=False)
+
+# Solo al llegar a un apartado: las recargas por escribir o pulsar algo no
+# mueven nada. Por la ruta y no por el título, que cambia con el idioma.
 if st.session_state.get("_pagina") != pagina.url_path:
     st.session_state["_pagina"] = pagina.url_path
-    st.session_state["_vez"] = st.session_state.get("_vez", 0) + 1
-    st.html(
-        f"""<div data-vez="{st.session_state['_vez']}"></div>
-        <script>
-        const principal = document.querySelector('[data-testid="stMain"]');
-        if (principal) principal.scrollTo(0, 0);
-        </script>""",
-        unsafe_allow_javascript=True,
-    )
+    # Con un `data-vez` distinto en cada visita, Streamlit vuelve a montar
+    # el elemento y el script se ejecuta.
+    bajar = (Path(__file__).parent / "inicio.html").read_text(encoding="utf-8")
+    st.html(bajar.replace("__VEZ__", str(time.time_ns())), unsafe_allow_javascript=True)
 
 pagina.run()

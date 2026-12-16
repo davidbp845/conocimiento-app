@@ -31,6 +31,7 @@ ayuda = "Puja un PDF, un .txt o un .md i s'arxiva el seu resum, o la resposta a 
 subir = "Puja un document per resumir"
 pregunta = "Pregunta alguna cosa sobre el document... (opcional, buit = resum)"
 resumir = "Resumeix i arxiva"
+falta = "Tria abans un document."
 trabajando = "Extraient el text i generant el resum..."
 error = "No he pogut generar el resum: {error}"
 
@@ -39,6 +40,7 @@ ayuda = "Enganxa l'adreça d'una pàgina i s'arxiva el seu resum, o la resposta 
 url = "URL de la pàgina"
 pregunta = "Pregunta alguna cosa sobre la pàgina... (opcional, buit = resum)"
 resumir = "Resumeix i arxiva"
+falta = "Escriu abans l'URL de la pàgina."
 trabajando = "Baixant la pàgina i generant el resum..."
 error = "No he pogut generar el resum: {error}"
 

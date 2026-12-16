@@ -1,5 +1,6 @@
-import idioma
 import streamlit as st
+
+import idioma
 from idioma import IDIOMAS, ayuda, t
 
 

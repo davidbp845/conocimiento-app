@@ -1,7 +1,7 @@
 import streamlit as st
-from idioma import t
 
 from config.paths import home
+from idioma import t
 
 # README.md de la raíz del vault en uso (home(): la del propio
 # conocimiento_app en modo standalone, o la del repo que lo embebe si

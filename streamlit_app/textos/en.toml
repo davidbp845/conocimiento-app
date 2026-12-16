@@ -31,6 +31,7 @@ ayuda = "Upload a PDF, a .txt or a .md and its summary is archived, or the answe
 subir = "Upload a document to summarize"
 pregunta = "Ask something about the document... (optional, empty = summary)"
 resumir = "Summarize and archive"
+falta = "Choose a document first."
 trabajando = "Extracting the text and generating the summary..."
 error = "Could not generate the summary: {error}"
 
@@ -39,6 +40,7 @@ ayuda = "Paste the address of a page and its summary is archived, or the answer 
 url = "Page URL"
 pregunta = "Ask something about the page... (optional, empty = summary)"
 resumir = "Summarize and archive"
+falta = "Enter the page URL first."
 trabajando = "Downloading the page and generating the summary..."
 error = "Could not generate the summary: {error}"
 
