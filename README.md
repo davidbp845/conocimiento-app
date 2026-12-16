@@ -29,14 +29,13 @@ intercambiables.
 > `BuscadorSemanticoEmbeddings`, opcional),
 > `adapters/in_/` (`cli.py` — incluye `normalizar`, la versión
 > automatizable de `/normalizar-vault-in`, sin Claude Code de por
-> medio — y `telegram_bot.py`) y `main.py` (composition root). 128
+> medio — y `telegram_bot.py`) y `main.py` (composition root). 148
 > tests en `pytest` (ninguno necesita red, API key ni un bot de
 > Telegram real — los adaptadores de salida se prueban mockeando el
 > SDK correspondiente, mismo criterio que `orquestador`) y
 > `ruff check .` limpio. No probado todavía: una conversación real con
 > el bot de Telegram (hace falta un
-> `TELEGRAM_BOT_TOKEN` real) ni el panel Streamlit abierto en un
-> navegador. `requirements.txt`/`requirements-dev.txt` reflejan las
+> `TELEGRAM_BOT_TOKEN` real). `requirements.txt`/`requirements-dev.txt` reflejan las
 > dependencias reales ya usadas, no una lista provisional;
 > `requirements-semantica.txt`, la opcional de la búsqueda semántica.
 
@@ -342,8 +341,7 @@ El desarrollo del propio motor sigue el ciclo de issues del plugin
 ## Pendiente de decidir
 
 - Probar el bot de Telegram con un `TELEGRAM_BOT_TOKEN` real (hasta
-  ahora solo probado con el SDK mockeado) y el panel Streamlit abierto
-  en un navegador.
+  ahora solo probado con el SDK mockeado).
 - Si el clasificador de tags/carpeta debería poder usar un prompt/rol
   distinto al de generación en vez del mismo modelo con dos prompts
   separados (ahora mismo: mismo modelo, `application/prompts.py` ya
