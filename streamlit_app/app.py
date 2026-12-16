@@ -71,13 +71,15 @@ with st.sidebar:
 
 st.title(pagina.title, anchor=False)
 
-# Solo al llegar a un apartado: las recargas por escribir o pulsar algo no
-# mueven nada. Por la ruta y no por el título, que cambia con el idioma.
+# El marcador se emite en todas las ejecuciones: si faltara en una recarga,
+# Streamlit reutilizaría por posición su nodo (con `display: none`) para el
+# elemento siguiente y lo ocultaría. Su `data-vez` solo cambia al llegar a un
+# apartado nuevo (por la ruta y no por el título, que cambia con el idioma):
+# con el HTML idéntico Streamlit no vuelve a ejecutar el script y nada se mueve.
 if st.session_state.get("_pagina") != pagina.url_path:
     st.session_state["_pagina"] = pagina.url_path
-    # Con un `data-vez` distinto en cada visita, Streamlit vuelve a montar
-    # el elemento y el script se ejecuta.
-    bajar = (Path(__file__).parent / "inicio.html").read_text(encoding="utf-8")
-    st.html(bajar.replace("__VEZ__", str(time.time_ns())), unsafe_allow_javascript=True)
+    st.session_state["_vez"] = str(time.time_ns())
+bajar = (Path(__file__).parent / "inicio.html").read_text(encoding="utf-8")
+st.html(bajar.replace("__VEZ__", st.session_state["_vez"]), unsafe_allow_javascript=True)
 
 pagina.run()

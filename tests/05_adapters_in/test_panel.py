@@ -129,3 +129,23 @@ def test_el_proveedor_elegido_se_mantiene_al_cambiar_de_apartado(monkeypatch):
     at.selectbox[0].set_value("Anthropic").run()
     at.switch_page("app_pages/web.py").run()
     assert at.selectbox[0].value == "Anthropic"
+
+
+def _vez_del_salto(at: AppTest) -> list[str]:
+    return [h.value for h in at.get("html") if 'id="inicio"' in h.value]
+
+
+def test_el_marcador_del_salto_se_emite_en_cada_recarga_con_la_misma_vez():
+    at = _app().run()
+    antes = _vez_del_salto(at)
+    assert len(antes) == 1
+    at.text_input[0].set_value("git").run()
+    assert _vez_del_salto(at) == antes
+
+
+def test_el_marcador_del_salto_cambia_al_llegar_a_otro_apartado():
+    at = _app().run()
+    antes = _vez_del_salto(at)
+    at.switch_page("app_pages/web.py").run()
+    despues = _vez_del_salto(at)
+    assert len(despues) == 1 and despues != antes
