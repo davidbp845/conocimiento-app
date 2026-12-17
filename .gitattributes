@@ -1,0 +1,3 @@
+# Los .cmd de Windows necesitan CRLF aunque se editen en Linux, y los .sh LF aunque se editen en Windows.
+*.cmd text eol=crlf
+*.sh text eol=lf

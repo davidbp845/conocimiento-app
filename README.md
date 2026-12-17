@@ -182,23 +182,37 @@ para que el árbol crezca de forma armoniosa:
    de movimientos (qué nota iría a qué carpeta) antes de tocar nada;
    hace falta `--aplicar` para ejecutarlo de verdad.
 
-## Puesta en marcha
+## Instalar y abrir
+
+Hace falta [Python](https://www.python.org/downloads/) 3.12 o superior.
+
+1. Descarga el [ZIP](https://github.com/davidbp845/conocimiento-app/archive/refs/heads/master.zip) y extráelo entero.
+2. Ábrelo:
+   - **Windows**: doble clic en `start.cmd`. Si Windows avisa de que no conoce el programa, «Más información» y «Ejecutar de todas formas».
+   - **macOS**: en la aplicación Terminal, escribe `bash` y un espacio, arrastra `start.sh` a la ventana y pulsa Intro.
+   - **Linux**: `./start.sh` en una terminal, desde la carpeta extraída.
+
+La primera vez instala lo que necesita, con conexión a internet y en unos minutos. Después abre el panel en el navegador, en `http://localhost:8503`. Las siguientes veces se abre igual y arranca directamente.
+
+Buscar y ver notas funciona sin configurar nada. Chat, Documento y Web usan una IA y necesitan una clave: copia `.env.example` como `.env`, escribe en él `ANTHROPIC_API_KEY` u `OPENAI_API_KEY` y vuelve a abrir la aplicación.
+
+Tus notas están en `vault_out/`, dentro de la carpeta: para pasar a una versión nueva, copia esa carpeta y tu `.env` a la nueva.
+
+### Opcional
+
+En Linux o macOS, desde la carpeta del repo y con `venv/` ya creado por `start.sh`:
 
 ```bash
-python -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
+source venv/bin/activate   # también para los comandos de abajo
 
-# Opcional: búsqueda por significado (ver "Búsqueda semántica").
-# Arrastra torch; sin ella, la búsqueda es solo literal. Primero torch
-# sin CUDA: el adaptador corre siempre en CPU.
+# Búsqueda por significado (ver "Búsqueda semántica"). Arrastra torch; sin
+# ella, la búsqueda es solo literal. Primero torch sin CUDA: el adaptador
+# corre siempre en CPU.
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements-semantica.txt
-
-cp .env.example .env
-# Rellena ANTHROPIC_API_KEY (o pon PROVEEDOR_LLM=mock para probar sin
-# gastar tokens ni tener API key) y, si quieres el bot, TELEGRAM_BOT_TOKEN
-# (créalo hablando con @BotFather) y TELEGRAM_CHAT_ID_PERMITIDO.
 ```
+
+En `.env`, `PROVEEDOR_LLM=mock` permite probar sin gastar tokens ni tener clave, y el bot de Telegram necesita `TELEGRAM_BOT_TOKEN` (créalo hablando con @BotFather) y `TELEGRAM_CHAT_ID_PERMITIDO`.
 
 ## Comandos básicos
 
